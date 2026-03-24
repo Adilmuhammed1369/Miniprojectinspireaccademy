@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student Details</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; text-align: center;
+        background:rgba(208, 206, 255, 0.604); }
+        table { width: 80%; margin: auto; border-collapse: collapse; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 10px; text-align: center; }
+        .save-btn { background-color: #55e08fa4; color: white; padding: 5px 10px; cursor: pointer; border-radius: 10px;}
+    .header{
+        margin:0%;
+        width:100%;
+        height:20%;
+        background: rgba(177, 130, 238, 0.622);
+    }
+    </style>
+</head>
+<body><div class="header">
+    <h1>Edit Student Details</h1></div>
+    <a href="student-details.html">View Student Details</a>
+    <table>
+        <tr><th>Name</th><th>Standard</th><th>Marks</th><th>Action</th></tr>
+        <tbody id="student-table"></tbody>
+    </table><script>
+    let students = JSON.parse(localStorage.getItem('students'));
+
+    // If no data in localStorage, set default
+    if (!students) {
+        students = [
+            { name: "afsal", standard: "10th", marks: 99.5 },
+            { name: "Amit", standard: "10th", marks: 88 },
+            { name: "Sneha", standard: "10th", marks: 90 },
+            { name: "Kiran", standard: "10th", marks: 85 },
+            { name: "Priya", standard: "10th", marks: 92 },
+            { name: "Anil", standard: "9th", marks: 93 },
+            { name: "Megha", standard: "9th", marks: 89 },
+            { name: "Suresh", standard: "9th", marks: 91 },
+            { name: "Pooja", standard: "9th", marks: 87 },
+            { name: "Deepak", standard: "9th", marks: 86 },
+            { name: "Vikram", standard: "8th", marks: 96 },
+            { name: "Ananya", standard: "8th", marks: 90 },
+            { name: "Raj", standard: "8th", marks: 92 },
+            { name: "Neha", standard: "8th", marks: 85 },
+            { name: "Ramesh", standard: "8th", marks: 88 }
+        ];
+
+        localStorage.setItem('students', JSON.stringify(students));
+    }
+
+    function displayTable() {
+        let html = students.map((s, i) => `<tr>
+            <td>${s.name}</td>
+            <td>${s.standard}</td> <!-- ✅ FIXED -->
+            <td><input type="number" id="mark${i}" value="${s.marks}"></td>
+            <td><button class="save-btn" onclick="saveMarks(${i})">Save</button></td>
+        </tr>`).join('');
+
+        document.getElementById('student-table').innerHTML = html;
+    }
+
+    function saveMarks(index) {
+        students[index].marks = parseFloat(document.getElementById(`mark${index}`).value);
+        localStorage.setItem('students', JSON.stringify(students));
+        alert("Marks updated!");
+    }
+
+    displayTable();
+</script>
+</body>
+</html>

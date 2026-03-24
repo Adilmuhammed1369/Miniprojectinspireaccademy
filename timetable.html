@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Timetable</title>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0; padding: 0;
+      background:url(resources/top-view-international-worker-s-day-still-life.jpg) no-repeat center/cover;
+
+      color: white;
+    }
+    @keyframes waveBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+    th {
+      background-color: #fff200df;
+      color: white;
+    }
+    td {
+      background:rgb(255, 255, 255,.2);
+      backdrop-filter: blur(10px);
+    }
+    .feedback-button {
+      background-color: #16a085;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .feedback-button:hover {
+      background-color: #1abc9c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Weekly Timetable</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Period 1</th>
+          <th>Faculty 1</th>
+          <th>Period 2</th>
+          <th>Faculty 2</th>
+          <th>Period 3</th>
+          <th>Faculty 3</th>
+          <th>Period 4</th>
+          <th>Faculty 4</th>
+          <th>Period 5</th>
+          <th>Faculty 5</th>
+        </tr>
+      </thead>
+      <tbody id="timetable-body"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const defaultSchedule = [
+      { day: 'Monday', subjects: ['Math', 'Physics', 'Chem', 'CS', 'English'], faculties: ['Mr.A', 'Mr.B', 'Mr.C', 'Mr.D', 'Mr.E'] },
+      { day: 'Tuesday', subjects: ['Bio', 'Eco', 'CS', 'Stats', 'Math'], faculties: ['Ms.A', 'Ms.B', 'Ms.C', 'Ms.D', 'Ms.E'] },
+      { day: 'Wednesday', subjects: ['Math', 'CS', 'EVS', 'Eng', 'Phy'], faculties: ['Mr.F', 'Mr.G', 'Mr.H', 'Mr.I', 'Mr.J'] },
+      { day: 'Thursday', subjects: ['Geo', 'Hist', 'PolSci', 'Bio', 'Chem'], faculties: ['Ms.K', 'Ms.L', 'Ms.M', 'Ms.N', 'Ms.O'] },
+      { day: 'Friday', subjects: ['CS', 'Stats', 'Math', 'Eng', 'EVS'], faculties: ['Mr.P', 'Mr.Q', 'Mr.R', 'Mr.S', 'Mr.T'] }
+    ];
+
+    const schedule = JSON.parse(localStorage.getItem("customTimetable5")) || defaultSchedule;
+    const tbody = document.getElementById("timetable-body");
+
+    schedule.forEach(entry => {
+      let row = `<tr><td>${entry.day}</td>`;
+      for (let i = 0; i < 5; i++) {
+        row += `
+          <td>
+            ${entry.subjects[i]}<br>
+            <button class="feedback-button" onclick="giveFeedback('${entry.subjects[i]}')">Feedback</button>
+          </td>
+          <td>${entry.faculties[i]}</td>
+        `;
+      }
+      row += "</tr>";
+      tbody.innerHTML += row;
+    });
+
+    function giveFeedback(subject) {
+      const feedback = prompt("Enter your feedback for " + subject + ":");
+      if (feedback) {
+        window.location.href = "mailto:23bca043@stc.ac.in?subject=Feedback on " + subject + "&body=" + encodeURIComponent(feedback);
+      }
+    }
+  </script>
+</body>
+</html>

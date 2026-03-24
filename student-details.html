@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details & Ranks</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            
+            margin: 0;
+            height: 100vh;
+            background: url(./resources/international-day-education-cartoon-style.jpg);
+         
+             backdrop-filter: blur(10px);
+          
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes backgroundAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+      .dashboard-container {
+          width: 1200px;
+            margin: 50px auto 0;
+            padding: 10px;
+            background: linear-gradient(45deg, #9091cc6c, #695acd54, #ab98bb25, #9f96d188);
+            backdrop-filter: blur(40px);
+            background-size: 400% 400%;
+            animation: containerGradientAnimation 8s ease infinite;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes containerGradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .dashboard-header {
+            text-align: center;
+            color: #81eed6;
+             backdrop-filter: blur(40px);
+        }
+
+    .header{
+        background: rgba(198, 186, 247, 0.341);
+        text-align: center;
+        width:100%;
+        height:10%;
+        color: white;
+    }
+    button{background-color: rgba(113, 35, 150, 0.323);
+    border-radius: 40px;}
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>Student Details & Ranks</h1>
+</div>
+
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h2>Inspir Accadamy Rank list</h2>
+        </div>
+
+        <div class="container">
+            <h1>Student Details & Ranks</h1>
+            <div class="department" id="bca"><h2>10th standard</h2></div>
+            <div class="department" id="bsc"><h2>9th standard Science</h2></div>
+            <div class="department" id="bba"><h2>8th standard</h2></div>
+            
+            <button onclick="authenticateFaculty()">Edit Student Details</button>
+        </div>
+    </div>
+<script>
+
+    function authenticateFaculty() {
+        const facultyUsers = ["Arshad", "Rashik", "Arjun", "Sherin", "hanan", "Ihsan"];
+
+        let username = prompt("Enter Faculty Username:")?.trim();
+        let password = prompt("Enter Password:")?.trim();
+
+        if (facultyUsers.includes(username)) {
+            let correctPassword = username + "123"; // 🔥 rule
+
+            if (password === correctPassword) {
+                alert("Access granted!");
+                window.location.href = "edit-student.html";
+            } else {
+                alert("Incorrect password! Use Username123");
+            }
+        } else {
+            alert("Access denied! Only faculty allowed.");
+        }
+    }
+    function loadStudents() {
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+
+        // Group by standard
+        let standards = {
+            "10th": [],
+            "9th": [],
+            "8th": []
+        };
+
+        // Push students into correct group
+        students.forEach(s => {
+            if (standards[s.standard]) {
+                standards[s.standard].push(s);
+            }
+        });
+
+        // Display function
+        function displayTopStudents(std, elementId) {
+            let sorted = standards[std].sort((a, b) => b.marks - a.marks);
+
+            let top3 = sorted.slice(0, 3);
+
+            let html = top3.map((s, i) => {
+                let medal = i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉';
+                return `<p class="student">${medal} ${s.name} - ${s.marks}</p>`;
+            }).join('');
+
+            document.getElementById(elementId).innerHTML += html;
+        }
+
+        // Call for each standard
+        displayTopStudents("10th", "bca");
+        displayTopStudents("9th", "bsc");
+        displayTopStudents("8th", "bba");
+    }
+
+    loadStudents();
+</script>
+</body>
+</html>

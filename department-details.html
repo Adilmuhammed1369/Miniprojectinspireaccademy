@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Animated Waving Background */
+        @keyframes waveBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            background: url('resources/international-day-education-cartoon-style (1).jpg')no-repeat center/cover;
+       
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: auto;
+            height: 100vh;  /* To make the body scrollable */
+        }
+
+        /* Glass Effect Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            animation: fadeIn 0.8s ease-in-out;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            text-transform: uppercase;
+            animation: slideIn 0.8s ease-in-out;
+        }
+
+        .department-info {
+            margin-top: 20px;
+        }
+
+        h3, h4 {
+            color: #f1f1f1;
+        }
+
+        /* List Styling */
+        .faculty-list, .student-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .faculty-list li, .student-list li {
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.2);
+            margin-bottom: 8px;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+            position: relative;
+            cursor: pointer;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .faculty-list li:hover, .student-list li:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Tooltip Styling */
+        .tooltip {
+            display: none;
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 14px;
+            width: max-content;
+            min-width: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -50px;
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .faculty-list li:hover .tooltip, .student-list li:hover .tooltip {
+            display: block;
+            opacity: 1;
+            transform: translateX(-50%) translateY(10px);
+        }
+
+        /* Button */
+        .auth-button {
+            background: #ff5733;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .auth-button:hover {
+            background: #c70039;
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Accademy Teachers Details</h1>
+        <div class="department-info">
+            <h3></h3>
+            <h4>Faculty Members:</h4>
+            <ul class="faculty-list">
+                <li>Arshad<span class="tooltip">Subject: English</span></li>
+                <li>Rashik<span class="tooltip">Subject: Chemistry</span></li>
+                <li>Arjun <span class="tooltip">Subject: Biology</span></li>
+                <li>Sherin <span class="tooltip">Subject: Physics</span></li>
+                <li>hanan <span class="tooltip">Subject: English</span></li>
+                <li>Ihsan <span class="tooltip">Subject: Mathemetics</span></li>
+            </ul>
+
+            <h4>Students:</h4>
+
+            <ul class="student-list">
+                <!-- Adding 60 Student Names -->
+                <li>saleem<span class="tooltip">Rank: 3 | Ph: 9876543210</span></li>
+                <li>shareef<span class="tooltip">Rank: 6 | Ph: 9876543211</span></li>
+                <li>Johnson <span class="tooltip">Rank: 2 | Ph: 9876543212</span></li>
+                <li>gokul <span class="tooltip"> Rank: 1 | Ph: 9876543213</span></li>
+                <li>salman<span class="tooltip">Rank: 8 | Ph: 9876543214</span></li>
+                <li>rajesh <span class="tooltip">Rank: 5 | Ph: 9876543215</span></li>
+                <li>akshay <span class="tooltip">Rank: 7 | Ph: 9876543216</span></li>
+                <li>asif<span class="tooltip">Rank: 4 | Ph: 9876543217</span></li>
+                <li>subair <span class="tooltip">Rank: 10 | Ph: 9876543218</span></li>
+                <li>suresh<span class="tooltip">Rank: 11 | Ph: 9876543219</span></li>
+                <li>ayisha<span class="tooltip">Rank: 12 | Ph: 9876543220</span></li>
+                <li>hima<span class="tooltip">Rank: 13 | Ph: 9876543221</span></li>
+                <li>Student 13 <span class="tooltip">Rank: 14 | Ph: 9876543222</span></li>
+                <li>Student 14 <span class="tooltip">Rank: 15 | Ph: 9876543223</span></li>
+                <li>Student 15 <span class="tooltip">Rank: 16 | Ph: 9876543224</span></li>
+               
+            </ul>
+
+            <button class="auth-button" onclick="authenticateUser()">Authenticate & Edit</button>
+        </div>
+    </div>
+<script>
+    const users = [
+        { username: "Arshad" },
+        { username: "Rashik" },
+        { username: "Arjun" },
+        { username: "Sherin" },
+        { username: "hanan" },
+        { username: "Ihsan" }
+    ];
+
+    function authenticateUser() {
+        let username = prompt("Enter Username:")?.trim();
+        let password = prompt("Enter Password:")?.trim();
+
+        // Check if user exists
+        const user = users.find(u => u.username === username);
+
+        if (user) {
+            const correctPassword = username + "123"; // 🔥 Main logic
+
+            if (password === correctPassword) {
+                alert('Authentication successful! You can now edit student details.');
+                window.location.href = 'edit-student.html';
+            } else {
+                alert('Incorrect password! Use Username123');
+            }
+        } else {
+            alert('Username not found!');
+        }
+    }
+</script>
+</body>
+</html>

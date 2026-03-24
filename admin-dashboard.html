@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body {background:url("resources/admin.jpg") no-repeat center/cover;
+font-family: Arial, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh;
+    }
+  
+    button {
+
+      font-size: 18px;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+  
+    }
+    button:hover {
+      background-color: #2980b9;
+    }.n{
+      background:rgba(114, 223, 231, 0.449);
+      margin:0;
+      width: 190px;
+      height:40px;
+      
+      backdrop-filter: blur(10px);
+    }  
+    .w{
+      width: 700px;
+      height: 200px;
+padding: 70px;
+      border-radius: 25px;
+      background:rgba(96, 172, 181, 0.5);
+      backdrop-filter: blur(10px);
+    } 
+    button{
+      padding: 10px;
+    }
+    .hero{
+      display: flex;
+      align-content: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body><div class="hero"><div class="w">
+  <h1 class="titl">Welcome Admin</h1>
+  <button class="n"onclick="window.location.href='student-details.html'">View Student details</button>
+  <button class="n"onclick="window.location.href='department-details.html'">View Faculty details</button>
+  <button class="n"onclick="window.location.href='edit-timetable.html'">Edit Timetable</button></div>
+</div>
+</body>
+</html>

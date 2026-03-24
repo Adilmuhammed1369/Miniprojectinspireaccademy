@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh;
+      background: linear-gradient(to right, #8e44ad, #3498db);
+    }
+    .login-box {
+      text-align: center;
+     background:rgba(255, 255, 255, 0.1);
+            color: white;
+            
+            backdrop-filter: blur(10px);
+            border-radius: 5px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 500px;
+       text-align: center;
+    }
+    input, button {
+      width: 400px; padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border:none;
+    }
+    button {
+      background-color: #3498db; color: white; border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    a{
+      margin-top:500px;
+      background: rgba(255, 255, 255, 0.679);
+      width: 50px;
+      height:30px;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 10px;
+      padding-top: 9px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Admin Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+    <a href="home.html" class="back-button">Back</a>
+  <script>
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      if (user === "admin" && pass === "admin123") {
+        alert("Login successful!");
+        window.location.href = "admin-dashboard.html";
+      } else {
+        alert("Invalid credentials");
+      }
+    }
+  </script>
+</body>
+</html>

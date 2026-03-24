@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Timetable</title>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0; padding: 0;
+      background: url(resources/top-view-international-worker-s-day-still-life.jpg) no-repeat center/cover;
+      color: white;
+    }
+    @keyframes waveBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 20px;
+      animation: slideIn 0.8s ease-in-out;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+    th {
+      background-color: #8aeed57d;
+      color: white;
+    }
+    td {
+      background-color: #ffffffbb,.5;
+      backdrop-filter: blur(10px);
+    }
+    input {
+      width: 90%;
+      padding: 6px;
+      border-radius: 4px;
+      border: none;
+      font-size: 15px;
+    }
+    .save-btn {
+      margin-top: 20px;
+      display: block;
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      background-color: #64c9b586;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      
+    }
+    .save-btn:hover {
+      background-color: #90c3b9ad;
+    }
+    a{
+      text-decoration: none;
+    }
+    select{
+      width:95%;
+      padding: 6px;
+      border-radius: 4px;
+      border:none;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Weekly Timetable</h1>
+    <form id="timetableForm">
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Period 1 10th</th>
+            <th>Faculty </th>
+            <th>Period 2 10th</th>
+            <th>Faculty</th>
+            <th>Period 1 9th</th>
+            <th>Faculty</th>
+            <th>Period 2 9th</th>
+            <th>Faculty</th>
+            <th>Period 1 8th</th>
+            <th>Faculty</th>
+          </tr>
+        </thead>
+        <tbody id="edit-body"></tbody>
+      </table>
+      <button type="submit" class="save-btn">Save Timetable</button>
+      
+    </form>
+    <a href="admin-dashboard.html"><button class="save-btn">back</button>
+  </div>
+
+  <script>
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+  const subjectsList = ["", "English", "Physics", "Chemistry", "Biology", "Mathematics"];
+  const facultyList = ["", "Arshad", "Rashik", "Arkun", "Sherin Hanan", "Ihsan"];
+
+  const defaultSchedule = days.map(day => ({
+    day,
+    subjects: ["", "", "", "", ""],
+    faculties: ["", "", "", "", ""]
+  }));
+
+  const schedule = JSON.parse(localStorage.getItem("customTimetable5")) || defaultSchedule;
+
+  const tbody = document.getElementById("edit-body");
+
+  function subjectOptions(selected) {
+    return subjectsList.map(sub =>
+      `<option value="${sub}" ${sub === selected ? "selected" : ""}>${sub || "Select Subject"}</option>`
+    ).join("");
+  }
+
+  function facultyOptions(selected) {
+    return facultyList.map(name =>
+      `<option value="${name}" ${name === selected ? "selected" : ""}>${name || "Select Faculty"}</option>`
+    ).join("");
+  }
+
+  schedule.forEach((entry, dayIndex) => {
+    let row = `<tr><td>${entry.day}</td>`;
+    for (let i = 0; i < 5; i++) {
+      row += `
+        <td>
+          <select id="subject-${dayIndex}-${i}">
+            ${subjectOptions(entry.subjects[i] || "")}
+          </select>
+        </td>
+        <td>
+          <select id="faculty-${dayIndex}-${i}">
+            ${facultyOptions(entry.faculties[i] || "")}
+          </select>
+        </td>
+      `;
+    }
+    row += `</tr>`;
+    tbody.innerHTML += row;
+  });
+
+  document.getElementById("timetableForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const updated = days.map((day, dayIndex) => {
+      let subjects = [], faculties = [];
+      for (let i = 0; i < 5; i++) {
+        subjects.push(document.getElementById(`subject-${dayIndex}-${i}`).value);
+        faculties.push(document.getElementById(`faculty-${dayIndex}-${i}`).value);
+      }
+      return { day, subjects, faculties };
+    });
+    localStorage.setItem("customTimetable5", JSON.stringify(updated));
+    alert("Timetable updated successfully!");
+  });
+</script>
+</body>
+</html>
